@@ -1,0 +1,18 @@
+
+databases:
+  - name: bibloteka-db
+
+services:
+  - type: web
+    name: bibloteka-web
+    env: node
+    buildCommand: "npm ci --omit=dev"
+    startCommand: "node server.js"
+    plan: free
+    envVars:
+      - key: NIXPACKS_NODE_VERSION
+        value: "20"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bibloteka-db
+          property: connectionString

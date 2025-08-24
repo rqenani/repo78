@@ -1,0 +1,17 @@
+
+services:
+  - type: web
+    name: bibloteka-lite
+    env: node
+    buildCommand: "npm ci --omit=dev"
+    startCommand: "node server.js"
+    plan: free
+    envVars:
+      - key: DB_FILE
+        value: /data/bibloteka.db
+      - key: NIXPACKS_NODE_VERSION
+        value: "20"
+    disk:
+      name: bibloteka-data
+      mountPath: /data
+      sizeGB: 1
